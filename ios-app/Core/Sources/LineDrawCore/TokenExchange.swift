@@ -4,6 +4,7 @@ public struct LoginTokens: Sendable {
     /// 抽選 API 的 Bearer（不是 access_token）。只存 Keychain，不進 log。
     public let idToken: String
     public let claims: IDTokenClaims
+    public init(idToken: String, claims: IDTokenClaims) { self.idToken = idToken; self.claims = claims }
 }
 
 public enum TokenExchangeError: Error, Equatable, LocalizedError {
