@@ -1,4 +1,4 @@
-LineDraw iOS 第三方聲明
+LineDraw iOS 第三方聲明（無 Rust、無 WDA；僅 SwiftSoup）
 
 SwiftSoup 2.8.8 — MIT
 https://github.com/scinfu/SwiftSoup
