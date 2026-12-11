@@ -33,6 +33,9 @@ public enum CatalogParser {
             let (start,end)=try DrawSchedule.parse(label);let rows=try store.select(".draw-item")
             guard !name.isEmpty,name.count<200,!rows.isEmpty() else{throw LineDrawError.message("店家抽選資料不完整，保留前次清單。")}
             for row in rows.array() {
+                // 原站也列出「待補網址」（data-draw-pending）的預告列：還沒有抽選連結，不能抽，直接略過而不是整頁解析失敗
+                // （2026/12 實測：真實頁面出現這種列，舊解析器會因此整次同步中止）。
+                if row.hasAttr("data-draw-pending") || row.hasClass("draw-item-pending") { continue }
                 // 原站也列出純販售商品；保留抽選操作標記的列仍須通過完整驗證。
                 let role=try row.attr("role");let children=try row.select("a[href], button")
                 let actionable=row.hasAttr("data-draw-id") || row.hasAttr("data-draw-href") || row.hasClass("draw-item-clickable") || row.hasAttr("onclick") || row.hasAttr("onkeydown") || role=="link" || !children.isEmpty()

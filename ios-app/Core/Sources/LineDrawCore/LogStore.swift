@@ -10,7 +10,7 @@ public enum Mask {
             (re("eyJ[A-Za-z0-9_\\-]{3,}\\.[A-Za-z0-9_\\-]{3,}\\.[A-Za-z0-9_\\-]*"), 0),                       // JWT
             (re("(Bearer\\s+)([A-Za-z0-9._~+/=\\-]{3,})"), 2),                                                  // Authorization
             (re("((?:code_verifier|code|id_token|access_token|refresh_token|verifier|token)=)([^&\\s\"']+)"), 2), // 表單／查詢字串
-            (re("(\"(?:code_verifier|code|id_token|access_token|refresh_token|verifier|token)\"\\s*:\\s*\")([^\"]+)(\")"), 2), // JSON
+            (re("(\"(?:code_verifier|id_token|access_token|refresh_token|verifier|token)\"\\s*:\\s*\")([^\"]+)(\")"), 2), // JSON（"code" 在 JSON 回應裡是錯誤代碼，不遮）
         ]
     }()
 
