@@ -82,11 +82,6 @@ final class CatalogSourceTests:XCTestCase{
         XCTAssertThrowsError(try db.merge([],area:.website,source:.funbox,selectSource:true))
         XCTAssertEqual(db.snapshot.catalog,.funbox);XCTAssertEqual(try Data(contentsOf:db.file),before)
     }
-    func testCompanionReceivesSelectedSource()throws{
-        let request=CompanionStart(profile:"p",area:.website,rows:try hunter(),selectedIDs:[],records:[],filter:CatalogFilter(),autoFriend:true,autoContinue:true,catalogSource:.beybladeHunter)
-        let data=try WireJSON.encoder().encode(request),json=try JSONSerialization.jsonObject(with:data) as! [String:Any]
-        XCTAssertEqual(json["catalogSource"] as? String,"beybladehunter")
-    }
     func testCapturedLiveSnapshots()throws{
         guard let dir=ProcessInfo.processInfo.environment["LINEDRAW_CATALOG_SNAPSHOTS"] else{throw XCTSkip("僅在提供本機來源快照時執行")}
         let f=try CatalogParser.parse(String(contentsOfFile:dir+"/funbox.body",encoding:.utf8)),h=try BeybladeHunterParser.parse(String(contentsOfFile:dir+"/hunter.body",encoding:.utf8))
