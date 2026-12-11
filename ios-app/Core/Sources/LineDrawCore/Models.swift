@@ -1,8 +1,9 @@
 import Foundation
 import CryptoKit
 
-public enum DrawArea: String, Codable, CaseIterable, Sendable { case website, test, demo
-    public var title: String { switch self { case .website: "網站抽選"; case .test: "五連結測試"; case .demo: "離線示範" } }
+/// 清單區域。舊版的 test／demo 只為了能讀取既有資料而保留；新版只使用 website（來源清單）與 custom（手動貼上）。
+public enum DrawArea: String, Codable, CaseIterable, Sendable { case website, test, demo, custom
+    public var title: String { switch self { case .website: "來源清單"; case .test: "舊版測試清單"; case .demo: "舊版示範"; case .custom: "手動新增" } }
 }
 public enum Eligibility: String, Codable, Sendable { case ready, notStarted, expired, unknown, archived
     public var title: String { switch self { case .ready: "可抽選"; case .notStarted: "尚未開始"; case .expired: "已截止"; case .unknown: "時間未確認"; case .archived: "已封存" } }
@@ -19,6 +20,20 @@ public struct Draw: Codable, Identifiable, Hashable, Sendable {
         return startsAt == nil || endsAt == nil ? .unknown : .ready
     }
     public func runnable(at now: Date = Date()) -> Bool { eligibility(at: now) == .ready && canonicalURL != nil }
+
+    /// API 用的活動編號（20–40 位英數）；連結尚未解析時為 nil。
+    public var couponKey: String? {
+        guard let canonicalURL, let url = URL(string: canonicalURL) else { return nil }
+        let parts = url.path.split(separator: "/")
+        guard parts.count == 3, parts[1] == "c", CampaignKey.isKey(String(parts[2])) else { return nil }
+        return String(parts[2])
+    }
+    /// 可以排進抽選：有 key、沒封存、還沒結束（開始前可定時、時間未知可立即抽）。
+    public func drawable(at now: Date = Date()) -> Bool {
+        guard !archived, couponKey != nil else { return false }
+        let e = eligibility(at: now)
+        return e == .ready || e == .notStarted || e == .unknown
+    }
 }
 public enum DrawStatusFilter: String, Codable, CaseIterable, Identifiable, Sendable {
     case ready, notStarted, unknown, recorded, expired, archived
@@ -38,6 +53,7 @@ public struct CatalogFilter: Codable, Equatable, Sendable {
         }
     }
 }
+/// 舊版（WDA 版）的參加紀錄；新版只讀取顯示，不再寫入。
 public struct ParticipationRecord: Codable, Identifiable, Equatable, Sendable {
     public var id: String; public var product: String; public var store: String; public var status: String; public var evidence: String; public var updatedAt: Date
     public init(id: String, product: String, store: String, status: String, evidence: String, updatedAt: Date = Date()) { self.id=id;self.product=product;self.store=store;self.status=status;self.evidence=evidence;self.updatedAt=updatedAt }
@@ -50,24 +66,80 @@ public struct AppSettings: Codable, Sendable {
     public var appearance = "system"; public var reduceTransparency = false; public var reduceMotion = false
     public init() {}
 }
+/// 每帳號每活動的抽選結果（規格 §7）。確定結果不被覆寫，只有 ERROR 可被後續嘗試覆寫。
+public struct DrawResultRecord: Codable, Identifiable, Equatable, Sendable {
+    public var accountID: UUID
+    public var accountName: String
+    public var couponKey: String
+    public var title: String?
+    /// WON／LOST／REVIEW／其他大寫狀態；抽選失敗為 ERROR。
+    public var status: String
+    /// 這個結果是 GET 查到的既有狀態（不是這次 POST 抽出來的）。
+    public var existing: Bool
+    public var ticketID: String?
+    public var httpStatus: Int?
+    public var message: String
+    public var updatedAt: Date
+    public var id: String { DrawResultRecord.key(accountID, couponKey) }
+    public static func key(_ account: UUID, _ couponKey: String) -> String { "\(account.uuidString)\n\(couponKey)" }
+    public var isDefinitive: Bool { status != "ERROR" }
+    public var statusTitle: String {
+        switch status {
+        case "WON": return "中獎"; case "LOST": return "未中獎"; case "REVIEW": return "審核中"; case "ERROR": return "失敗"
+        default: return status
+        }
+    }
+    public init(accountID: UUID, accountName: String, couponKey: String, title: String? = nil, status: String, existing: Bool = false,
+                ticketID: String? = nil, httpStatus: Int? = nil, message: String = "", updatedAt: Date) {
+        self.accountID = accountID; self.accountName = accountName; self.couponKey = couponKey; self.title = title; self.status = status
+        self.existing = existing; self.ticketID = ticketID; self.httpStatus = httpStatus; self.message = message; self.updatedAt = updatedAt
+    }
+}
+
 public struct Diagnostic: Codable, Identifiable, Sendable { public var id = UUID(); public var at = Date(); public var code: String; public var message: String }
 public struct ManualUndo: Codable, Sendable { public var previous: ParticipationRecord? }
+
+/// 本機資料。版本仍為 1：新增欄位都是選用，舊版（WDA 版）檔案可直接讀取，既有清單與紀錄不遺失。
 public struct DatabaseSnapshot: Codable, Sendable {
     public var version=1; public var draws: [Draw]=[]; public var records: [String:ParticipationRecord]=[:]; public var manualUndo: [String:ManualUndo]=[:]
     public var settings=AppSettings(); public var consentVersion=0; public var lastSync: Date?; public var syncSummary="尚未同步"; public var diagnostics: [Diagnostic]=[]
-    public var bridgeOutbox: [RecordMutation]=[]
     // 選用欄位讓舊版資料可直接升級；舊網站清單與同步資訊屬於 Funbox。
     public var selectedCatalog: CatalogSource?
     public var catalogSync: [String:CatalogSync]?
+    // API 版新增。
+    public var accounts: [Account]?
+    public var drawSettings: LDSettings?
+    public var jobs: [Job]?
+    public var drawResults: [String: DrawResultRecord]?
     public var catalog: CatalogSource { selectedCatalog ?? .funbox }
+    public var ldSettings: LDSettings { drawSettings ?? LDSettings() }
     public func syncInfo(for source:CatalogSource)->CatalogSync {
         catalogSync?[source.rawValue] ?? CatalogSync(lastSync:source == .funbox ? lastSync:nil,summary:source == .funbox ? syncSummary:"尚未同步")
     }
     public init() {}
-}
-public struct RecordMutation: Codable, Identifiable, Sendable {
-    public var id=UUID(); public var profile: String; public var area: DrawArea; public var activityKey: String; public var action: String
-    public var product: String; public var store: String
+
+    private enum Keys: String, CodingKey {
+        case version, draws, records, manualUndo, settings, consentVersion, lastSync, syncSummary, diagnostics
+        case selectedCatalog, catalogSync, accounts, drawSettings, jobs, drawResults
+    }
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: Keys.self)
+        version = try c.decodeIfPresent(Int.self, forKey: .version) ?? 1
+        draws = try c.decodeIfPresent([Draw].self, forKey: .draws) ?? []
+        records = try c.decodeIfPresent([String:ParticipationRecord].self, forKey: .records) ?? [:]
+        manualUndo = try c.decodeIfPresent([String:ManualUndo].self, forKey: .manualUndo) ?? [:]
+        settings = try c.decodeIfPresent(AppSettings.self, forKey: .settings) ?? AppSettings()
+        consentVersion = try c.decodeIfPresent(Int.self, forKey: .consentVersion) ?? 0
+        lastSync = try c.decodeIfPresent(Date.self, forKey: .lastSync)
+        syncSummary = try c.decodeIfPresent(String.self, forKey: .syncSummary) ?? "尚未同步"
+        diagnostics = try c.decodeIfPresent([Diagnostic].self, forKey: .diagnostics) ?? []
+        selectedCatalog = try c.decodeIfPresent(CatalogSource.self, forKey: .selectedCatalog)
+        catalogSync = try c.decodeIfPresent([String:CatalogSync].self, forKey: .catalogSync)
+        accounts = try c.decodeIfPresent([Account].self, forKey: .accounts)
+        drawSettings = try c.decodeIfPresent(LDSettings.self, forKey: .drawSettings)
+        jobs = try c.decodeIfPresent([Job].self, forKey: .jobs)
+        drawResults = try c.decodeIfPresent([String:DrawResultRecord].self, forKey: .drawResults)
+    }
 }
 public enum LineDrawError: LocalizedError, Equatable { case message(String)
     public var errorDescription: String? { if case .message(let message)=self { return message };return nil }
@@ -88,6 +160,12 @@ public enum LinkPolicy {
     }
 }
 public enum UsageDeclaration {
-    public static let version=2
-    public static let paragraphs=["LineDraw 是公開原始碼、限非商業使用的 LINE 抽選輔助工具，無需登入或 VIP 資格。","開始批次後，手機自主模式或已配對的 Mac 會控制這支 iPhone，依序開啟活動；經你啟用後，也會加入店家好友並送出抽選。","已送出代表點擊指令完成，不代表中獎。遇到登入、驗證碼或不確定的操作狀態時會暫停。","手機自主模式需完成開發者簽署、配對、DDI 與本機 VPN 設定，尚屬實驗功能。活動與紀錄保存在你的裝置；使用 Mac 模式時也會同步至配對的 Mac。你可隨時停止批次、解除配對；不同意則不啟用本工具。"]
+    /// 說明內容與舊版（WDA／畫面操作）完全不同，所以版本號提高，更新後需重新同意。
+    public static let version=3
+    public static let paragraphs=[
+        "LineDraw 是公開原始碼、限非商業使用的 LINE 抽選輔助工具，無需註冊或 VIP 資格。",
+        "登入在 App 內的網頁進行，由 LINE 自己的頁面處理帳密、QR 與驗證碼；LineDraw 不會讀取、記錄或自動輸入你的帳號密碼。",
+        "登入後取得的授權只保存在這支 iPhone 的鑰匙圈（僅限此裝置），不會上傳。授權約 1 小時後過期，到期必須重新登入。",
+        "抽選會直接呼叫 LINE 優惠券平台；結果以 LINE 回應為準。iOS 無法在背景準時執行，定時抽選需讓 App 停留在前景、螢幕保持喚醒。"
+    ]
 }

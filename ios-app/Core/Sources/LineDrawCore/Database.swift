@@ -8,10 +8,15 @@ public struct LocalDatabase {
         if FileManager.default.fileExists(atPath:file.path){snapshot=try WireJSON.decoder().decode(DatabaseSnapshot.self,from:Data(contentsOf:file));guard snapshot.version==1 else{throw LineDrawError.message("資料版本不支援，原檔已保留。")}}
         else{snapshot=DatabaseSnapshot()}
     }
+    /// 舊版（WDA 版）紀錄的範圍鍵；新版不再寫入，只讀取顯示。
     public static func scope(profile:String,area:DrawArea)->String { "\(profile.utf8.count):\(profile):\(area.rawValue)" }
     public func records(profile:String,area:DrawArea)->[String:ParticipationRecord] {
         let prefix=Self.scope(profile:profile,area:area)+"\n"
         return Dictionary(uniqueKeysWithValues:snapshot.records.filter{$0.key.hasPrefix(prefix)}.map{(String($0.key.dropFirst(prefix.count)),$0.value)})
+    }
+    /// 舊版網站清單（Funbox／陀螺獵人）的全部參加紀錄，依更新時間新到舊。
+    public func legacyWebsiteRecords()->[ParticipationRecord] {
+        snapshot.records.filter{$0.key.contains(":website\n")}.map(\.value).sorted{$0.updatedAt>$1.updatedAt}
     }
     public mutating func update(_ operation:(inout DatabaseSnapshot)throws->Void)throws{
         var candidate=snapshot;try operation(&candidate)
@@ -37,47 +42,35 @@ public struct LocalDatabase {
             }
         }
     }
-    public mutating func refreshBuiltInTests()throws{
-        let current=snapshot.draws.filter{$0.area == .test && !$0.archived}
-        guard current.isEmpty || TestCatalog.previousBuiltInCatalogs.contains(Set(current.map(\.id))) else{return}
-        try merge(TestCatalog.five(),area:.test)
+    /// 已解析過的連結（原連結 → 標準連結），同步時不重複連外解析。
+    public func knownCanonicalURLs(for source:CatalogSource)->[String:String] {
+        var map=[String:String]();for d in snapshot.draws where source.owns(d){if let c=d.canonicalURL{map[d.url]=c}};return map
     }
-    public mutating func manual(_ draw:Draw,profile:String)throws{
-        let key=Self.scope(profile:profile,area:draw.area)+"\n"+draw.activityKey
-        let previous=snapshot.records[key]
-        guard previous==nil || previous!.canMarkManually else{throw LineDrawError.message("這筆已有完成紀錄。")}
-        try update{ db in
-            db.manualUndo[key]=ManualUndo(previous:previous)
-            db.records[key]=ParticipationRecord(id:draw.activityKey,product:draw.product,store:draw.store,status:"MANUAL",evidence:"使用者手動標記；不代表中獎。")
-            if draw.area != .demo{db.bridgeOutbox.append(RecordMutation(profile:profile,area:draw.area,activityKey:draw.activityKey,action:"manual",product:draw.product,store:draw.store))}
-        }
+
+    // MARK: 手動新增的活動（貼上連結／編號）
+    public mutating func addCustom(_ draw:Draw)throws{
+        guard draw.area == .custom,draw.couponKey != nil else{throw LineDrawError.message("活動資料不完整。")}
+        try update{db in db.draws.removeAll{$0.id==draw.id};db.draws.append(draw)}
     }
-    public mutating func undo(activityKey:String,profile:String,area:DrawArea)throws{
-        let key=Self.scope(profile:profile,area:area)+"\n"+activityKey
-        guard snapshot.records[key]?.status=="MANUAL",let backup=snapshot.manualUndo[key] else{throw LineDrawError.message("缺少原始紀錄，保留手動完成狀態。")}
-        let old=snapshot.records[key]!
-        try update{db in
-            db.records[key]=backup.previous;db.manualUndo.removeValue(forKey:key)
-            if area != .demo{db.bridgeOutbox.append(RecordMutation(profile:profile,area:area,activityKey:activityKey,action:"undo",product:old.product,store:old.store))}
-        }
+    public mutating func removeCustom(id:String)throws{try update{db in db.draws.removeAll{$0.area == .custom && $0.id==id}}}
+
+    // MARK: 抽選結果（每帳號每活動一筆；確定結果不被覆寫，只有 ERROR 可被覆寫）
+    public func result(account:UUID,key:String)->DrawResultRecord?{snapshot.drawResults?[DrawResultRecord.key(account,key)]}
+    /// 回傳是否寫入。
+    @discardableResult
+    public mutating func recordResult(_ record:DrawResultRecord)throws->Bool{
+        if let old=result(account:record.accountID,key:record.couponKey),old.isDefinitive{return false}
+        try update{db in var map=db.drawResults ?? [:];map[record.id]=record;db.drawResults=map}
+        return true
     }
-    public mutating func importRecords(_ records:[ParticipationRecord],profile:String,area:DrawArea)throws{
-        let prefix=Self.scope(profile:profile,area:area)+"\n"
-        let pending=Set(snapshot.bridgeOutbox.filter{$0.profile==profile && $0.area==area}.map(\.activityKey))
-        try update{db in
-            for record in records where !pending.contains(record.id) {
-                // Preserve local manual-undo metadata and never let an older poll undo a newer state.
-                if let old=db.records[prefix+record.id],old.updatedAt>record.updatedAt{continue}
-                db.records[prefix+record.id]=record
-            }
-        }
+    public mutating func removeResults(account:UUID)throws{
+        try update{db in db.drawResults=db.drawResults?.filter{$0.value.accountID != account}}
     }
-    public mutating func log(_ code:String,_ message:String,now:Date=Date())throws{
-        try update{db in db.diagnostics=db.diagnostics.filter{$0.at>now.addingTimeInterval(-30*86400)};db.diagnostics.append(Diagnostic(at:now,code:code,message:message));db.diagnostics=Array(db.diagnostics.suffix(300))}
-    }
-    public func diagnosticsText()->String{
-        "LineDraw iOS 1.0 · 本機診斷\n"+snapshot.diagnostics.map{"\(WireJSON.date($0.at)) \($0.code) \($0.message)"}.joined(separator:"\n")
-    }
+
+    // MARK: 帳號／設定／排程
+    public mutating func saveAccounts(_ accounts:[Account])throws{try update{$0.accounts=accounts}}
+    public mutating func saveSettings(_ settings:LDSettings)throws{try update{$0.drawSettings=settings.clamped()}}
+    public mutating func saveJobs(_ jobs:[Job])throws{try update{$0.jobs=jobs}}
 }
 public enum WireJSON {
     public static func date(_ date:Date)->String {let f=ISO8601DateFormatter();f.formatOptions=[.withInternetDateTime,.withFractionalSeconds];return f.string(from:date)}
