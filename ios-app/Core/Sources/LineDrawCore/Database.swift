@@ -67,10 +67,9 @@ public struct LocalDatabase {
         try update{db in db.drawResults=db.drawResults?.filter{$0.value.accountID != account}}
     }
 
-    // MARK: 帳號／設定／排程
+    // MARK: 帳號／設定
     public mutating func saveAccounts(_ accounts:[Account])throws{try update{$0.accounts=accounts}}
     public mutating func saveSettings(_ settings:LDSettings)throws{try update{$0.drawSettings=settings.clamped()}}
-    public mutating func saveJobs(_ jobs:[Job])throws{try update{$0.jobs=jobs}}
 }
 public enum WireJSON {
     public static func date(_ date:Date)->String {let f=ISO8601DateFormatter();f.formatOptions=[.withInternetDateTime,.withFractionalSeconds];return f.string(from:date)}

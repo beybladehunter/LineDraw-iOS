@@ -241,3 +241,42 @@ final class SourceTests: XCTestCase {
         XCTAssertFalse(UsageDeclaration.paragraphs.joined().contains("WDA"))
     }
 }
+
+/// DatabaseStore／FileJobStore（App 實際使用的持久化）。
+final class StorageTests: XCTestCase {
+    private func tempDir() -> URL {
+        let d = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        addTeardownBlock { try? FileManager.default.removeItem(at: d) }
+        return d
+    }
+
+    func testDatabaseStoreIsThreadSafeAndPersistsResults() throws {
+        let dir = tempDir(); let store = try DatabaseStore(file: dir.appendingPathComponent("state.json"))
+        let acct = UUID()
+        DispatchQueue.concurrentPerform(iterations: 40) { i in
+            store.record(DrawResultRecord(accountID: acct, accountName: "X", couponKey: "K\(i % 8)" + String(repeating: "A", count: 20), status: i % 2 == 0 ? "ERROR" : "LOST", updatedAt: Date()))
+        }
+        let reopened = try LocalDatabase(file: dir.appendingPathComponent("state.json"))
+        XCTAssertEqual(reopened.snapshot.drawResults?.count, 8)
+        XCTAssertTrue(store.hasDefinitiveResult(accountID: acct, key: "K1" + String(repeating: "A", count: 20)))
+    }
+
+    func testFileJobStoreRoundTripAndCorruptFileIsEmpty() throws {
+        let dir = tempDir(); let url = dir.appendingPathComponent("jobs.json")
+        let store = FileJobStore(url: url)
+        XCTAssertTrue(store.load().isEmpty)
+        let rig = Rig(); let a = try rig.login()
+        try rig.coordinator.arm(ArmRequest(campaign: rig.ref(), accountIDs: [a.id], mode: .atTime, fireAt: rig.clock.now().addingTimeInterval(600)))
+        store.save(rig.coordinator.jobs)
+        XCTAssertEqual(store.load().map(\.id), rig.coordinator.jobs.map(\.id))
+        try Data("garbage".utf8).write(to: url); XCTAssertTrue(store.load().isEmpty)
+        rig.coordinator.stopAllTasks()
+    }
+
+    func testNewAccountCanUsePreallocatedIdForItsWebDataStore() throws {
+        let rig = Rig(); let id = UUID()
+        let jwt = makeJWT(exp: rig.clock.now().addingTimeInterval(3600), iat: rig.clock.now(), sub: "uNew", name: "新帳號")
+        let r = try rig.accounts.applyLogin(LoginTokens(idToken: jwt, claims: try IDToken.parse(jwt)), reloginOf: nil, newAccountID: id)
+        XCTAssertEqual(r.account.id, id); XCTAssertEqual(r.account.webDataStoreID, id); XCTAssertEqual(r.kind, .added)
+    }
+}

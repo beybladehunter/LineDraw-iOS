@@ -109,7 +109,6 @@ public struct DatabaseSnapshot: Codable, Sendable {
     // API 版新增。
     public var accounts: [Account]?
     public var drawSettings: LDSettings?
-    public var jobs: [Job]?
     public var drawResults: [String: DrawResultRecord]?
     public var catalog: CatalogSource { selectedCatalog ?? .funbox }
     public var ldSettings: LDSettings { drawSettings ?? LDSettings() }
@@ -120,7 +119,7 @@ public struct DatabaseSnapshot: Codable, Sendable {
 
     private enum Keys: String, CodingKey {
         case version, draws, records, manualUndo, settings, consentVersion, lastSync, syncSummary, diagnostics
-        case selectedCatalog, catalogSync, accounts, drawSettings, jobs, drawResults
+        case selectedCatalog, catalogSync, accounts, drawSettings, drawResults
     }
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: Keys.self)
@@ -137,7 +136,6 @@ public struct DatabaseSnapshot: Codable, Sendable {
         catalogSync = try c.decodeIfPresent([String:CatalogSync].self, forKey: .catalogSync)
         accounts = try c.decodeIfPresent([Account].self, forKey: .accounts)
         drawSettings = try c.decodeIfPresent(LDSettings.self, forKey: .drawSettings)
-        jobs = try c.decodeIfPresent([Job].self, forKey: .jobs)
         drawResults = try c.decodeIfPresent([String:DrawResultRecord].self, forKey: .drawResults)
     }
 }

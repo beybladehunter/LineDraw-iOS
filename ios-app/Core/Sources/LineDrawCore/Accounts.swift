@@ -137,7 +137,7 @@ public final class AccountManager: AuthProviding, @unchecked Sendable {
 
     /// 登入成功：保存 token 與到期時間。`reloginOf`＝要重新登入的帳號（sub 必須相同）。
     @discardableResult
-    public func applyLogin(_ tokens: LoginTokens, reloginOf: UUID?, now: Date? = nil) throws -> LoginResult {
+    public func applyLogin(_ tokens: LoginTokens, reloginOf: UUID?, newAccountID: UUID? = nil, now: Date? = nil) throws -> LoginResult {
         let claims = tokens.claims
         let stamp = now ?? sync.clock.now()
         lock.lock()
@@ -152,7 +152,7 @@ public final class AccountManager: AuthProviding, @unchecked Sendable {
         } else if let max = maxAccounts, list.count >= max {
             lock.unlock(); throw LoginError.limitReached(max)
         }
-        var account = target ?? Account(sub: claims.sub, displayName: claims.name ?? "LINE 使用者", createdAt: stamp)
+        var account = target ?? Account(id: newAccountID ?? UUID(), sub: claims.sub, displayName: claims.name ?? "LINE 使用者", createdAt: stamp)
         account.displayName = claims.name ?? account.displayName
         account.pictureURL = claims.picture ?? account.pictureURL
         account.expiresAt = claims.exp
