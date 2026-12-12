@@ -104,6 +104,7 @@ struct DrawRow: View {
                         Text(draw.city).font(.caption).foregroundStyle(.secondary)
                     }
                     Text(draw.eligibility(at: model.now) == .notStarted ? "\(dateText(draw.startsAt)) 開始" : draw.endsAt != nil ? "\(dateText(draw.endsAt)) 截止" : "沒有活動時間").font(.caption).foregroundStyle(.secondary)
+                    if draw.area == .custom { Text(draw.url).font(.caption2).foregroundStyle(.tertiary).lineLimit(1) }
                 }.frame(maxWidth: .infinity, alignment: .leading)
             }.buttonStyle(.plain).accessibilityIdentifier("detail:\(draw.id)")
             Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)

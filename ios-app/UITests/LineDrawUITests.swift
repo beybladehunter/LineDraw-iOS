@@ -116,18 +116,24 @@ final class LineDrawUITests: XCTestCase {
         note("WebView 登入成功，帳號數：\(app.staticTexts.matching(identifier: "accountName").count)")
         shot("12-accounts-four")
 
-        // 手動貼上 lin.ee（真實轉址解析）新增兩個活動
+        // 內建 10 個測試活動（離線也在）；手動貼上其中一個短網址（真實轉址解析）→ 不會重複
         tab(app, "抽選")
-        for url in ["https://lin.ee/SqIrVmW", "https://lin.ee/p6ZCIu7"] {
-            app.buttons["addCustom"].tap()
-            let field = app.textFields["pasteField"]; wait(field); field.tap(); field.typeText(url)
-            app.buttons["pasteAdd"].tap()
-            XCTAssertTrue(waitFor(30) { !app.textFields["pasteField"].exists }, "解析 \(url) 失敗")
-        }
-        XCTAssertTrue(waitFor(10) { app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'select:custom:'")).count == 2 })
+        let customSelects = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'select:custom:'"))
+        app.buttons["addCustom"].tap()
+        let field = app.textFields["pasteField"]; wait(field); field.tap(); field.typeText("https://lin.ee/SqIrVmW")
+        app.buttons["pasteAdd"].tap()
+        XCTAssertTrue(waitFor(30) { !app.textFields["pasteField"].exists }, "解析短網址失敗")
+        let search = app.searchFields.firstMatch
+        search.tap(); search.typeText("測試抽選\n")
+        wait(app.buttons["select:custom:01M8Y37N52YTJH5DVFW82WYTFD"])
+        Thread.sleep(forTimeInterval: 1)
+        XCTAssertLessThanOrEqual(customSelects.count, 10)
+        let sameKeyRows = app.buttons.matching(identifier: "select:custom:01M8Y3957QHWZRYSZVX8N22TY4").count
+        XCTAssertEqual(sameKeyRows, 1, "同編號貼上不應重複")
+        note("貼上已存在的測試活動短網址（lin.ee/SqIrVmW，真實轉址解析）後，該編號的列數：\(sameKeyRows)（沒有重複）")
         shot("13-catalog-custom")
         // 第一筆：立即抽（所有帳號）
-        let selects = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'select:custom:'"))
+        let selects = customSelects
         selects.element(boundBy: 0).tap()
         app.buttons["startBatch"].tap()
         wait(app.buttons["confirmArm"])
@@ -169,5 +175,32 @@ final class LineDrawUITests: XCTestCase {
 
         // 伺服器端證據
         if let url = URL(string: fake + "/__admin/state"), let data = try? Data(contentsOf: url), let text = String(data: data, encoding: .utf8) { note("fake 伺服器狀態：\n\(text)") }
+    }
+
+    // MARK: D. 內建測試活動：不連網也在、兩個來源下都看得到、可勾選
+
+    func testBuiltInTestCampaignsVisibleOnBothSources() throws {
+        let app = launch()      // 全新資料夾：第一次啟動，沒有同步、沒有任何帳號
+        let first = app.buttons["select:custom:01M8Y37N52YTJH5DVFW82WYTFD"]
+        let search = app.searchFields.firstMatch
+        search.tap(); search.typeText("測試抽選\n")       // 送出搜尋、收起鍵盤
+        wait(first, 10)
+        XCTAssertTrue(app.staticTexts["測試抽選 01"].exists)
+        XCTAssertTrue(app.staticTexts["https://lin.ee/xENPcUT"].exists, "備註要顯示原始短網址")
+        note("Funbox 來源（尚未同步）：測試抽選 01 可見；備註顯示 https://lin.ee/xENPcUT")
+        Thread.sleep(forTimeInterval: 1)
+        shot("21-test-campaigns-funbox-source")
+        first.tap()
+        XCTAssertTrue(app.buttons["startBatch"].waitForExistence(timeout: 5), "可勾選並批次抽選")
+        note("勾選後出現「抽選…」按鈕（可批次／單獨抽選）")
+
+        app.buttons["chooseCatalog"].tap(); wait(app.buttons["catalogSource:beybladehunter"]); app.buttons["catalogSource:beybladehunter"].tap()
+        XCTAssertTrue(waitFor(60) { !app.staticTexts["syncSummary"].label.contains("尚未") })
+        search.tap(); search.typeText("測試抽選\n")
+        wait(first, 10)
+        XCTAssertTrue(app.buttons["chooseCatalog"].label.contains("陀螺獵人"))
+        note("陀螺獵人來源（同步後清單為空）：測試抽選仍在")
+        Thread.sleep(forTimeInterval: 1)
+        shot("22-test-campaigns-hunter-source")
     }
 }

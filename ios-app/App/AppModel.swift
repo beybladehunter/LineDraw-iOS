@@ -77,6 +77,8 @@ final class AppModel: ObservableObject {
                                       store: FileJobStore(url: support.appendingPathComponent("jobs.json")),
                                       results: st ?? InMemoryResultSink(), settings: { st?.snapshot.ldSettings ?? LDSettings() })
         if storageFailed { fatalStorage = true; error = "本機資料無法讀取；原檔已保留，請勿移除 App。" }
+        // 第一次啟動／從舊版升級：加入內建測試活動一次（旗標記在資料庫；使用者刪掉後不再加回；不會自動抽）
+        _ = try? st?.mutate { try $0.seedTestCampaignsIfNeeded() }
         wire()
         refresh()
         coordinator.restore()
@@ -213,11 +215,11 @@ final class AppModel: ObservableObject {
     func addCustom(_ input: String, title: String) async -> String? {
         do {
             let key = try await CampaignKeyResolver(http: http).resolve(input)
-            let url = "https://liff.line.me/\(LineConstants.appID)/c/\(key)"
             let name = title.trimmingCharacters(in: .whitespacesAndNewlines)
-            let draw = Draw(id: "custom:\(key)", activityKey: LinkPolicy.key(url), store: "手動新增", city: "自訂", product: name.isEmpty ? "活動 \(key.prefix(8))…" : name,
-                            url: input, canonicalURL: url, timeLabel: "手動新增（沒有活動時間，可用「立即抽」或「指定時間」）", startsAt: nil, endsAt: nil,
-                            ordinal: (customDraws.map(\.ordinal).max() ?? -1) + 1, area: .custom)
+            // 清單裡已經有同編號的活動、又沒有指定新名稱：不重複、不覆蓋
+            if name.isEmpty, let existing = customDraws.first(where: { $0.id == "custom:\(key)" }) { notice = "「\(existing.product)」已在清單中，沒有重複新增。"; return nil }
+            let draw = Draw.custom(key: key, title: name.isEmpty ? "活動 \(key.prefix(8))…" : name, input: input.trimmingCharacters(in: .whitespacesAndNewlines),
+                                   ordinal: (customDraws.map(\.ordinal).max() ?? -1) + 1)     // 同編號：就地更新，不會多一筆
             try store?.mutate { try $0.addCustom(draw) }; refresh()
             return nil
         } catch { return (error as? LocalizedError)?.errorDescription ?? "\(error)" }
