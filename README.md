@@ -123,7 +123,7 @@ open ios-app/LineDraw.xcodeproj            # 設定自己的 Team 與 Bundle ID�
 
 | 項目 | 狀態 |
 |---|---|
-| Core 單元／整合測試（假時鐘＋假 HTTP＋本機假伺服器），`swift test` | **已測**（測試數見 VALIDATION.md） |
+| Core 單元／整合測試（假時鐘＋假 HTTP＋本機假伺服器），`swift test` | **已測**：133 項全過（詳見 VALIDATION.md） |
 | 規格 §11 全部項目：PKCE、授權網址、token／JWT、4 筆真實 `lin.ee` 解析、重試狀態機、授權邊界 B1–B9、排程、來源、log 遮罩 | **已測** |
 | 真實 Funbox 抓取解析、陀螺獵人真實 API 結構（draws 目前為空）＋非空 fixture | **已測**（發現並修正「待補網址」列造成整頁解析失敗的問題） |
 | 模擬器（iPhone 16 Pro）：真實 Funbox 同步、來源切換與保存、設定預設值、多帳號列表、WKWebView 登入攔截（對本機假 LINE）、排程／重試畫面 | **已測**（截圖在 docs/validation/screenshots） |
