@@ -31,6 +31,10 @@ final class ChangeSignal: @unchecked Sendable {
 public final class DrawCoordinator: @unchecked Sendable {
     public struct Config: Sendable {
         public var preflightLead: TimeInterval = 90
+        /// 定時抽選的第一次請求在「預定時間 + 這個值」才送出（立即抽不受影響）。
+        /// 時鐘靠 LINE 回應的 Date 標頭校正，精度只有 1 秒；寧可晚半秒，也不要比活動開始時間早送。
+        /// 顯示的預定時間、授權覆蓋判斷、預檢時間都仍以預定時間計算。
+        public var fireBias: TimeInterval = 0.5
         public var loginBuffer: TimeInterval = 60
         public var maxParallelAccounts = 5
         public var preflightStatusTries = 3
@@ -192,7 +196,7 @@ public final class DrawCoordinator: @unchecked Sendable {
                 case .stop: return
                 case .proceed(let known): statusKnown = known
                 }
-                try await sync.sleep(untilCorrected: job.fireAt)
+                try await sync.sleep(untilCorrected: job.fireAt.addingTimeInterval(config.fireBias))
             }
             guard self.job(id)?.state.isTerminal == false else { return }
             await runWhenTurn(id, checkStatusFirst: !statusKnown)

@@ -13,8 +13,10 @@ final class SchedulerTests: XCTestCase {
         XCTAssertEqual(pre.at, T.addingTimeInterval(-90), "預檢在 T−90 秒")
         XCTAssertEqual(rig.http.gets.count, 1, "預檢已確認狀態，開火時不再先 GET（第一次 POST 準時送出）")
         XCTAssertEqual(rig.http.posts.count, 1)
-        XCTAssertEqual(rig.http.posts[0].at.timeIntervalSince(T), 0, accuracy: 1.0, "第一次 POST 在 T 時刻（校正誤差 ≤1 秒）")
-        XCTAssertLessThan(rig.http.posts[0].at, T.addingTimeInterval(1))
+        // 時鐘校正只有 1 秒精度（Date 標頭整秒），估計值可能偏差 ±0.5 秒；測試環境的「真實伺服器」正好在整秒上，
+        // 估計會多出 0.5 秒。沒有安全偏移時，這裡會比真實的 T 早 0.5 秒送出；加上 +0.5 秒後最壞情況剛好落在 T。
+        XCTAssertGreaterThanOrEqual(rig.http.posts[0].at, T, "絕不會比預定時間早送（含時鐘估計誤差的最壞情況）")
+        XCTAssertLessThan(rig.http.posts[0].at, T.addingTimeInterval(1), "也不會晚超過 1 秒")
         XCTAssertEqual(rig.job.state, .done)
         XCTAssertEqual(rig.events.prefix(4), [.armed, .preflight, .preflight, .fire])
     }
