@@ -48,9 +48,27 @@ public struct LocalDatabase {
     }
 
     // MARK: 手動新增的活動（貼上連結／編號）
+    /// 同一個活動編號只會有一筆（id 由編號決定）；重複新增會就地更新並保留原本的排序位置。
     public mutating func addCustom(_ draw:Draw)throws{
         guard draw.area == .custom,draw.couponKey != nil else{throw LineDrawError.message("活動資料不完整。")}
-        try update{db in db.draws.removeAll{$0.id==draw.id};db.draws.append(draw)}
+        try update{db in
+            var draw=draw
+            if let i=db.draws.firstIndex(where:{$0.area == .custom && $0.id==draw.id}){draw.ordinal=db.draws[i].ordinal;db.draws[i]=draw}else{db.draws.append(draw)}
+        }
+    }
+    /// 第一次啟動／從舊版升級時加入內建測試活動一次。旗標已設就什麼都不做（使用者刪掉後不會加回）；
+    /// 已存在同編號的活動（手動新增或來源清單）不重複、不覆蓋。回傳這次新增了幾筆。
+    @discardableResult
+    public mutating func seedTestCampaignsIfNeeded()throws->Int{
+        guard snapshot.testCampaignsSeeded == nil else{return 0}
+        var added=0
+        try update{db in
+            let existing=Set(db.draws.filter{!$0.archived}.compactMap(\.couponKey))
+            var ordinal=(db.draws.filter{$0.area == .custom}.map(\.ordinal).max() ?? -1)+1
+            for e in TestCampaigns.entries where !existing.contains(e.key){db.draws.append(TestCampaigns.draw(e,ordinal:ordinal));ordinal+=1;added+=1}
+            db.testCampaignsSeeded=TestCampaigns.version
+        }
+        return added
     }
     public mutating func removeCustom(id:String)throws{try update{db in db.draws.removeAll{$0.area == .custom && $0.id==id}}}
 

@@ -110,6 +110,8 @@ public struct DatabaseSnapshot: Codable, Sendable {
     public var accounts: [Account]?
     public var drawSettings: LDSettings?
     public var drawResults: [String: DrawResultRecord]?
+    /// 內建測試活動已加入過（值＝TestCampaigns.version）；有值就不再自動加入，使用者刪掉後不會加回。
+    public var testCampaignsSeeded: Int?
     public var catalog: CatalogSource { selectedCatalog ?? .funbox }
     public var ldSettings: LDSettings { drawSettings ?? LDSettings() }
     public func syncInfo(for source:CatalogSource)->CatalogSync {
@@ -119,7 +121,7 @@ public struct DatabaseSnapshot: Codable, Sendable {
 
     private enum Keys: String, CodingKey {
         case version, draws, records, manualUndo, settings, consentVersion, lastSync, syncSummary, diagnostics
-        case selectedCatalog, catalogSync, accounts, drawSettings, drawResults
+        case selectedCatalog, catalogSync, accounts, drawSettings, drawResults, testCampaignsSeeded
     }
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: Keys.self)
@@ -137,6 +139,7 @@ public struct DatabaseSnapshot: Codable, Sendable {
         accounts = try c.decodeIfPresent([Account].self, forKey: .accounts)
         drawSettings = try c.decodeIfPresent(LDSettings.self, forKey: .drawSettings)
         drawResults = try c.decodeIfPresent([String:DrawResultRecord].self, forKey: .drawResults)
+        testCampaignsSeeded = try c.decodeIfPresent(Int.self, forKey: .testCampaignsSeeded)
     }
 }
 public enum LineDrawError: LocalizedError, Equatable { case message(String)
