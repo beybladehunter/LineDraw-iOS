@@ -1,23 +1,25 @@
-Test Suite 'AccountTests' passed at 2026-12-12 09:15:20.934.
-	 Executed 16 tests, with 0 failures (0 unexpected) in 0.013 (0.014) seconds
-Test Suite 'BoundaryTests' passed at 2026-12-12 09:15:22.181.
-	 Executed 22 tests, with 0 failures (0 unexpected) in 1.244 (1.247) seconds
-Test Suite 'EngineTests' passed at 2026-12-12 09:15:23.423.
-	 Executed 28 tests, with 0 failures (0 unexpected) in 1.239 (1.242) seconds
-Test Suite 'LocalServerTests' passed at 2026-12-12 09:15:24.057.
-	 Executed 10 tests, with 0 failures (0 unexpected) in 0.633 (0.634) seconds
-Test Suite 'LogTests' passed at 2026-12-12 09:15:24.071.
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.013 (0.014) seconds
-Test Suite 'ProtocolTests' passed at 2026-12-12 09:15:24.447.
-	 Executed 13 tests, with 0 failures (0 unexpected) in 0.374 (0.375) seconds
-Test Suite 'SchedulerTests' passed at 2026-12-12 09:15:25.001.
-	 Executed 16 tests, with 0 failures (0 unexpected) in 0.552 (0.554) seconds
-Test Suite 'SourceTests' passed at 2026-12-12 09:15:25.758.
-	 Executed 19 tests, with 0 failures (0 unexpected) in 0.755 (0.757) seconds
-Test Suite 'StorageTests' passed at 2026-12-12 09:15:25.823.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.064 (0.065) seconds
-	 Executed 133 tests, with 0 failures (0 unexpected) in 4.888 (4.903) seconds
-	 Executed 133 tests, with 0 failures (0 unexpected) in 4.888 (4.904) seconds
+Test Suite 'AccountTests' passed at 2026-12-12 19:50:35.189.
+	 Executed 16 tests, with 0 failures (0 unexpected) in 0.008 (0.009) seconds
+Test Suite 'BoundaryTests' passed at 2026-12-12 19:50:36.392.
+	 Executed 22 tests, with 0 failures (0 unexpected) in 1.199 (1.203) seconds
+Test Suite 'EngineTests' passed at 2026-12-12 19:50:37.644.
+	 Executed 28 tests, with 0 failures (0 unexpected) in 1.246 (1.252) seconds
+Test Suite 'LocalServerTests' passed at 2026-12-12 19:50:38.287.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.642 (0.643) seconds
+Test Suite 'LogTests' passed at 2026-12-12 19:50:38.302.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.014 (0.015) seconds
+Test Suite 'ProtocolTests' passed at 2026-12-12 19:50:38.825.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.521 (0.523) seconds
+Test Suite 'SchedulerTests' passed at 2026-12-12 19:50:39.385.
+	 Executed 16 tests, with 0 failures (0 unexpected) in 0.554 (0.560) seconds
+Test Suite 'SourceTests' passed at 2026-12-12 19:50:40.489.
+	 Executed 19 tests, with 0 failures (0 unexpected) in 1.101 (1.103) seconds
+Test Suite 'StorageTests' passed at 2026-12-12 19:50:40.545.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.056 (0.057) seconds
+Test Suite 'TestCampaignTests' passed at 2026-12-12 19:50:40.568.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.022 (0.022) seconds
+	 Executed 141 tests, with 0 failures (0 unexpected) in 5.364 (5.389) seconds
+	 Executed 141 tests, with 0 failures (0 unexpected) in 5.364 (5.389) seconds
 REAL_FUNBOX rows=148 lin.ee=148 stores=74
 REAL_HUNTER keys=["draws", "stores"] stores=77 draws=0
 指令：swift test --package-path ios-app/Core（macOS，Xcode 27.1 / Swift 6.4 工具鏈，語言模式 5）

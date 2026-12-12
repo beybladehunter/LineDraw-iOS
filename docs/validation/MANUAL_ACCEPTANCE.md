@@ -10,16 +10,28 @@
 - [ ] 第一次開啟：閱讀並同意使用說明；允許通知。
 - [ ] 「設定」頁確認預設值：自動重試 開、間隔 3 秒、最多嘗試 30 次（含第一次）、到期提醒 10 分鐘、登入提前 15 分鐘、系統通知 開。
 
-## 1. 測試活動（使用者提供的 4 筆；僅供驗收，已不在 App 預設清單內）
+## 1. 內建測試活動（10 個）
 
-| 短網址 | 活動 key |
-|---|---|
-| https://lin.ee/SqIrVmW | 01M8Y3957QHWZRYSZVX8N22TY4 |
-| https://lin.ee/p6ZCIu7 | 01M8Y39SHA9W01CXAV1GNP7F07 |
-| https://lin.ee/Pb7KZZi | 01M8Y3A5Q9MFDQW13PS1RFSJGH |
-| https://lin.ee/V7HPOZG | 01M8Y3AJRQMM5K6S0DET2APCDF |
+App 第一次啟動（或從舊版升級）會自動加入 10 個測試抽選活動，標題「測試抽選 01」…「測試抽選 10」、店家「測試活動」，備註顯示原始短網址；
+**活動編號直接內建，不連網解析，離線也看得到**；沒有起訖時間，只能「立即抽」或「指定時間」；**不會自動抽**。
 
-在「抽選」分頁右上角「＋」逐一貼上 4 個短網址（App 會連線解析轉址），確認 4 筆都出現、活動名稱欄可自訂。
+| # | 短網址 | 活動 key |
+|---|---|---|
+| 01 | https://lin.ee/xENPcUT | 01M8Y37N52YTJH5DVFW82WYTFD |
+| 02 | https://lin.ee/SqIrVmW | 01M8Y3957QHWZRYSZVX8N22TY4 |
+| 03 | https://lin.ee/p6ZCIu7 | 01M8Y39SHA9W01CXAV1GNP7F07 |
+| 04 | https://lin.ee/Pb7KZZi | 01M8Y3A5Q9MFDQW13PS1RFSJGH |
+| 05 | https://lin.ee/V7HPOZG | 01M8Y3AJRQMM5K6S0DET2APCDF |
+| 06 | https://lin.ee/qcqE87f | 01M9N0W235JRJ8EMZ4RHPWJCK3 |
+| 07 | https://lin.ee/wPRx2xg | 01M9N0XJNXWW96WTXWHVNPF9X0 |
+| 08 | https://lin.ee/y3H6hk0 | 01M9N0YEW3H4CVRHHHWFC70Q1B |
+| 09 | https://lin.ee/8xJUt0r | 01M9N0Z09M96JQJESQN5K5QXDF |
+| 10 | https://lin.ee/96fUUYg | 01M9N10J86W692HJWPR0Q4RX5C |
+
+- [ ] 「抽選」分頁（Funbox 與陀螺獵人兩個來源下都一樣）看得到這 10 筆（可用搜尋「測試抽選」）；斷網、尚未同步也在。
+- [ ] 切換來源、按「同步」後這 10 筆仍在。
+- [ ] 左滑某一筆「移除」後，重新開啟 App 不會自動加回；其餘 9 筆仍在。
+- [ ] 右上角「＋」貼上其中一個短網址：不會多出重複的一筆。
 
 ## 2. LINE 登入（B1、B2）
 
@@ -38,7 +50,7 @@
 - [ ] 「排程」分頁看到任務；結果出現（中獎／未中獎／審核中）；「紀錄」分頁的「結果」多一筆，「Log」有 `ATTEMPT`、`RESULT_*`。
 - [ ] **再抽同一筆**：App 不會再送 POST（「抽選」列已顯示該帳號結果；強制再排會被略過），或 Log 顯示 `RESULT_ALREADY`（既有狀態）。
 - [ ] 用兩個帳號同時對同一筆「立即抽」：兩個帳號並行處理，各自有結果。
-- [ ] 同一帳號同時選 2~4 筆：依序處理（一筆結束才開始下一筆）。
+- [ ] 同一帳號同時選 2~10 筆：依序處理（一筆結束才開始下一筆）。
 
 ## 4. 定時抽選（B3、B5）
 

@@ -3,7 +3,7 @@
 環境：macOS（Darwin 27.2）、Xcode 27.1（Swift 6.4，語言模式 5）、模擬器 iPhone 16 Pro（iOS 18.6）。
 **沒有**實機、**沒有**真實 LINE 登入、**沒有**對真實 LINE 端點送出任何請求（LINE 登入與優惠券 API 一律走本機假伺服器）。
 
-## 1. Core 單元／整合測試：133 項全過
+## 1. Core 單元／整合測試：141 項全過
 
 指令：`swift test --package-path ios-app/Core`（約 5 秒；原始輸出摘要在 [evidence/swift-test-summary.txt](evidence/swift-test-summary.txt)）
 
@@ -18,6 +18,7 @@
 | LogTests | 6 | 欄位、18 種事件、毫秒顯示、2000 筆上限、token／授權碼／verifier／Bearer 遮罩、持久化 |
 | LocalServerTests | 10 | **真實 URLSession ↔ 本機假 LINE 伺服器（真實 TCP）**：token 交換→登入→抽選全流程、`Content-Length: 0` 與空 body、Bearer 是 id_token、503×3 後成功、**POST 真實逾時後先查狀態**、連線被切斷、401、伺服器關閉（離線）、非重試錯誤、Date 標頭時鐘差、排程預檢→開火 |
 | StorageTests | 3 | DatabaseStore 並行寫入、FileJobStore、新帳號預先配置 id |
+| TestCampaignTests | 8 | **內建 10 個測試活動**：10 個編號合法（26 碼）且唯一、第一次加入 10 筆（標題／店家／短網址備註／無起訖）、重複啟動不重複、刪除後不再加回（含全刪）、舊版升級只加一次且不覆蓋既有資料、同編號手動貼上不重複不覆蓋、同步與切換來源後仍在 |
 
 測試中的真實網路請求（只有 GET）：4 筆 `lin.ee` 轉址、Funbox 頁面一次、陀螺獵人 API 一次；離線時設 `LINEDRAW_OFFLINE=1` 略過。
 
@@ -37,7 +38,7 @@ xcodebuild test -project ios-app/LineDraw.xcodeproj -scheme LineDraw \
   -destination 'platform=iOS Simulator,name=iPhone 16 Pro' CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=YES
 ```
 
-三個 UI 測試皆通過（`Test Case ... passed`）：`testCatalogSourcesAndSettings`、`testSourceSelectionPersistsAcrossRelaunch`、`testMultiAccountLoginScheduleRetryAndHistory`。
+四個 UI 測試皆通過（`Test Case ... passed`）：`testCatalogSourcesAndSettings`、`testSourceSelectionPersistsAcrossRelaunch`、`testMultiAccountLoginScheduleRetryAndHistory`、`testBuiltInTestCampaignsVisibleOnBothSources`。
 **注意**：在這台機器上 `xcodebuild test` 在最後一個測試結束後偶爾不會自行結束（程序閒置、無 CPU），我是看到 `Test Case ... passed`／證據檔寫出後手動結束它；因此沒有 xcresult 整體的 `TEST SUCCEEDED` 行可附（單獨跑前兩個測試時有出現 `** TEST SUCCEEDED **`）。證據文字在 [evidence/](evidence/)。
 
 | 規格要求 | 結果 | 證據 |
@@ -53,6 +54,7 @@ xcodebuild test -project ios-app/LineDraw.xcodeproj -scheme LineDraw \
 | B3：授權在抽選前過期 | 授權只剩 9 分鐘的帳號排「指定時間（+10 分）」→「需要重新登入」＋紅字「此帳號授權會在抽選開始前過期，請在 08:25 之後重新登入」 | [16](screenshots/16-arm-sheet-attime.png)、[17](screenshots/17-schedule-waiting-login.png) |
 | 結果與 Log | 每帳號結果、毫秒 Log（顏色、n/30、HTTP 狀態、耗時） | [19](screenshots/19-history-results.png)、[20](screenshots/20-history-log.png) |
 | 手動貼上 lin.ee | 兩個短網址經**真實轉址解析**後新增為活動 | [13](screenshots/13-catalog-custom.png) |
+| **內建 10 個測試活動** | 全新安裝、尚未同步（離線狀態）就看得到「測試活動」群組、「測試抽選 01～」、短網址備註、可勾選並出現「抽選…」；切到陀螺獵人（同步後清單為空）仍在；貼上已存在的短網址（真實轉址解析）不重複（UI 測試 `testBuiltInTestCampaignsVisibleOnBothSources`、C 的貼上步驟） | [21](screenshots/21-test-campaigns-funbox-source.png)、[22](screenshots/22-test-campaigns-hunter-source.png)、[13](screenshots/13-catalog-custom.png) |
 | 本機通知 | 模擬器已允許通知；抽選結果以系統通知顯示（截圖上方橫幅）。**排程通知（UNCalendarNotificationTrigger）的實際觸發未在模擬器等待驗證** | 17、19、20 |
 
 假伺服器端證據（[evidence/uitest-testMultiAccountLoginScheduleRetryAndHistory.txt](evidence/uitest-testMultiAccountLoginScheduleRetryAndHistory.txt)）：授權頁 1 次且參數齊全（無 nonce、`redirect_uri` 正確）、token 端點收到的表單欄位與 PKCE（`sha256(code_verifier) == code_challenge`）全部驗證通過、4 次狀態 GET（抽之前先查）、`errors: []`。
@@ -86,4 +88,5 @@ xcodebuild test -project ios-app/LineDraw.xcodeproj -scheme LineDraw \
 7. 通知種類多了 `result`（抽選結果的系統通知），規格的 Notice 清單未列。
 8. Funbox 解析器為了真實頁面改動（略過「待補網址」列）。
 9. `jobs`／帳號等新資料用獨立檔案或選用欄位保存；舊 `state.json` 版本號仍是 1。
-10. 事件清單遵照規格的 18 種；「使用者取消」記為 `SKIPPED`。
+10. **預設內建 10 個測試活動**（協調者的新指示）：規格 §11 原本寫「測試碼不要寫進出貨的 App 預設清單」，此處依後來的明確指示內建。
+11. 事件清單遵照規格的 18 種；「使用者取消」記為 `SKIPPED`。
