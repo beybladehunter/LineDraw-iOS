@@ -198,7 +198,7 @@ final class AppModel: ObservableObject {
                 let rows = try await network.fetch(source: src, known: known)
                 try store.mutate { try $0.merge(rows, area: .website, source: src, selectSource: true, now: Date()) }
                 refresh()
-                notice = src == .beybladeHunter && rows.isEmpty ? "陀螺獵人目前沒有進行中的抽選（來源回傳空清單屬正常）。" : catalogInfo.summary
+                notice = src == .beybladeHunter && rows.isEmpty ? "陀螺獵人目前沒有進行中的抽選（來源回傳空清單屬正常）。" : nil
             } catch is CancellationError {
                 notice = "已取消同步，保留前次清單。"
             } catch {

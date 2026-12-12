@@ -7,151 +7,151 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		030CE28D034F0F6F33C3A958 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1066BCEE8CF391E29CBB1A89 /* Foundation.framework */; };
-		127E094335179CFD4200E5DD /* SchedulesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89A21A835207C1B3F9C06924 /* SchedulesView.swift */; };
-		2AAD7E6176C87611034E15BD /* LineDraw-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 0E0FF71EAAE4DB9128E78B80 /* LineDraw-LICENSE.txt */; };
-		436E2FD9B850EAD46145A2F1 /* DebugHooks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 493436ECCBD0E6ECAA9880A2 /* DebugHooks.swift */; };
-		4786AD574672721F5B941C01 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0E3E6A66DB1B7F76A7AAC29C /* Assets.xcassets */; };
-		59F4E430E1D4C12BEA5008A1 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B66BD58CCC8FA5FB98399BF /* HistoryView.swift */; };
-		6511B6A2661F919D8A83EBA2 /* CatalogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FB312649596B73D3CCEFC24 /* CatalogView.swift */; };
-		69C52DBD5769F00BADEAE3EA /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B048609BC3D641DAB1222367 /* SettingsView.swift */; };
-		6B3CD3EE85E4CC8B0CA4EF21 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62364CCF4FEC0629B7E98167 /* LoginView.swift */; };
-		7BC48672ABA1931C0BE9AEE8 /* THIRD_PARTY_NOTICES.txt in Resources */ = {isa = PBXBuildFile; fileRef = 73DB8CBB1D524B7EE184182B /* THIRD_PARTY_NOTICES.txt */; };
-		86A50614325CC71BBD98CF4F /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1066BCEE8CF391E29CBB1A89 /* Foundation.framework */; };
-		92DA86E4B58FD2616FD1A2D0 /* LineDrawCore in Frameworks */ = {isa = PBXBuildFile; productRef = DC999AD8307D0226BD8E6F6A /* LineDrawCore */; };
-		A69FA2258956EBCF1FCE5595 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = C50E8FAAADD1E4AEA1E1228F /* Components.swift */; };
-		C330E6B89582782B5D9FAE5D /* LineDrawUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 217489E91B5545CB88D1D340 /* LineDrawUITests.swift */; };
-		C4508F5DD49A55392A11F4C1 /* LineDrawApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4113949218226606CBECDEFF /* LineDrawApp.swift */; };
-		C4C6BE7D21452677FDF4C9B1 /* Platform.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5C66540EB229A734B7D9D38 /* Platform.swift */; };
-		ECB900B6C53487C8C0128A81 /* AccountsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EB90C250CB13AE9538D5AC9 /* AccountsView.swift */; };
-		EDFA5CFFB939DB3892534C59 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD6B2DBDA5F4AF541B271762 /* AppModel.swift */; };
+		3666E9DE82E174B3DA238104 /* LineDrawUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 712A3F83B497A8890CB52D63 /* LineDrawUITests.swift */; };
+		389649DDEE35E4096706A944 /* LineDraw-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = BC3899BDE29605D1F2AD4D90 /* LineDraw-LICENSE.txt */; };
+		4181F619F8799DD47B29FB53 /* Platform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C01DFFB7DFC0FC24F637CE9 /* Platform.swift */; };
+		5946E311C8993FFA2341269F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 56B843355CD6CCA7711BE472 /* Assets.xcassets */; };
+		59CD0AE7C7BD81C8747EDEBB /* SchedulesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 811EF279CE8720E7450EA3ED /* SchedulesView.swift */; };
+		65A7B58BBCE60AAFF0558B3B /* LineDrawApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F21D8475583ECD3F4EB70264 /* LineDrawApp.swift */; };
+		7280480DF37B2BFB7D87C86B /* DebugHooks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F71C963A77C95F2F09A3136 /* DebugHooks.swift */; };
+		77842351916A75B34367254B /* CatalogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64F0ED72F8A7BD5B8AEC9E44 /* CatalogView.swift */; };
+		78C3C04FA0596A9A8F652DAE /* THIRD_PARTY_NOTICES.txt in Resources */ = {isa = PBXBuildFile; fileRef = B06CB7FE7A039029A7F8D1B0 /* THIRD_PARTY_NOTICES.txt */; };
+		8166F579A38DBADD8D13AC67 /* AccountsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B618EE26E03FCF767B894C6 /* AccountsView.swift */; };
+		96FECC693D6CE2C7EA7E43FD /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB830DCAC6C36C7021222E30 /* SettingsView.swift */; };
+		98DB9EFD42549920430CFCA4 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6539ABEDB6521FD54A181409 /* LoginView.swift */; };
+		A095B0CC5175FEA78D3035F2 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F46BB6C97575A5A1E41E7D4 /* HistoryView.swift */; };
+		B778D2E9BF579B959A7C0AC7 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 86DB379536A0A45F3C6615BA /* Foundation.framework */; };
+		BB38FD20B808D7DC0E735225 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C3BF930FC04334397288336 /* Components.swift */; };
+		D02CF99A5A451A29BC2AB946 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 86DB379536A0A45F3C6615BA /* Foundation.framework */; };
+		DB1EF73C10F8F811D803989D /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0796EFC135706C87F4D2B16D /* AppModel.swift */; };
+		F1D0E944759848CDA9B27E4B /* LineDrawCore in Frameworks */ = {isa = PBXBuildFile; productRef = C10256F733D00505B4FA1473 /* LineDrawCore */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		06AEE85B874C001527E5923A /* PBXContainerItemProxy */ = {
+		B9D68969C18442B1D20220E1 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = C12F08CBD075495A5C75AA08 /* Project object */;
+			containerPortal = 0F474A1F8EECE80DF9596240 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 0CCF7BCCA9DBB39357543AEE;
+			remoteGlobalIDString = DBC75BFCE4BD07FFB8C2AC17;
 			remoteInfo = LineDraw;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		0E0FF71EAAE4DB9128E78B80 /* LineDraw-LICENSE.txt */ = {isa = PBXFileReference; includeInIndex = 1; path = "LineDraw-LICENSE.txt"; sourceTree = "<group>"; };
-		0E3E6A66DB1B7F76A7AAC29C /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		0EB90C250CB13AE9538D5AC9 /* AccountsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AccountsView.swift; sourceTree = "<group>"; };
-		0FC0A32DA85948757EB0E683 /* LineDrawUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LineDrawUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		1066BCEE8CF391E29CBB1A89 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
-		217489E91B5545CB88D1D340 /* LineDrawUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LineDrawUITests.swift; sourceTree = "<group>"; };
-		4113949218226606CBECDEFF /* LineDrawApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LineDrawApp.swift; sourceTree = "<group>"; };
-		493436ECCBD0E6ECAA9880A2 /* DebugHooks.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DebugHooks.swift; sourceTree = "<group>"; };
-		4B66BD58CCC8FA5FB98399BF /* HistoryView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
-		4B75460E4F22D50ECA701D30 /* LineDraw.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LineDraw.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		62364CCF4FEC0629B7E98167 /* LoginView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
-		73DB8CBB1D524B7EE184182B /* THIRD_PARTY_NOTICES.txt */ = {isa = PBXFileReference; includeInIndex = 1; path = THIRD_PARTY_NOTICES.txt; sourceTree = "<group>"; };
-		7FB312649596B73D3CCEFC24 /* CatalogView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CatalogView.swift; sourceTree = "<group>"; };
-		89A21A835207C1B3F9C06924 /* SchedulesView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SchedulesView.swift; sourceTree = "<group>"; };
-		96CE21C7A9C3BB0ACCAE88EB /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		B048609BC3D641DAB1222367 /* SettingsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
-		B5C66540EB229A734B7D9D38 /* Platform.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Platform.swift; sourceTree = "<group>"; };
-		BD6B2DBDA5F4AF541B271762 /* AppModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
-		C50E8FAAADD1E4AEA1E1228F /* Components.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		0796EFC135706C87F4D2B16D /* AppModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		2C3BF930FC04334397288336 /* Components.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		2F4D12F490030E9C2FFEB642 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		4B618EE26E03FCF767B894C6 /* AccountsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AccountsView.swift; sourceTree = "<group>"; };
+		56B843355CD6CCA7711BE472 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		5C01DFFB7DFC0FC24F637CE9 /* Platform.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Platform.swift; sourceTree = "<group>"; };
+		5F71C963A77C95F2F09A3136 /* DebugHooks.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DebugHooks.swift; sourceTree = "<group>"; };
+		64F0ED72F8A7BD5B8AEC9E44 /* CatalogView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CatalogView.swift; sourceTree = "<group>"; };
+		6539ABEDB6521FD54A181409 /* LoginView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
+		6F46BB6C97575A5A1E41E7D4 /* HistoryView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
+		712A3F83B497A8890CB52D63 /* LineDrawUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LineDrawUITests.swift; sourceTree = "<group>"; };
+		811EF279CE8720E7450EA3ED /* SchedulesView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SchedulesView.swift; sourceTree = "<group>"; };
+		86DB379536A0A45F3C6615BA /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		9D797AAF58092574247DA2B4 /* LineDraw.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LineDraw.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B06CB7FE7A039029A7F8D1B0 /* THIRD_PARTY_NOTICES.txt */ = {isa = PBXFileReference; includeInIndex = 1; path = THIRD_PARTY_NOTICES.txt; sourceTree = "<group>"; };
+		BC3899BDE29605D1F2AD4D90 /* LineDraw-LICENSE.txt */ = {isa = PBXFileReference; includeInIndex = 1; path = "LineDraw-LICENSE.txt"; sourceTree = "<group>"; };
+		D9143E6EA56AFE34E8132EF1 /* LineDrawUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LineDrawUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F21D8475583ECD3F4EB70264 /* LineDrawApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LineDrawApp.swift; sourceTree = "<group>"; };
+		FB830DCAC6C36C7021222E30 /* SettingsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		530D8F6D2107C26D18EC5357 /* Frameworks */ = {
+		015044FCA6F22041F68CBEA9 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				030CE28D034F0F6F33C3A958 /* Foundation.framework in Frameworks */,
+				B778D2E9BF579B959A7C0AC7 /* Foundation.framework in Frameworks */,
+				F1D0E944759848CDA9B27E4B /* LineDrawCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		E7AA79108D0558E461F6693C /* Frameworks */ = {
+		5E8C39DA013A3C3502D3C9CE /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				86A50614325CC71BBD98CF4F /* Foundation.framework in Frameworks */,
-				92DA86E4B58FD2616FD1A2D0 /* LineDrawCore in Frameworks */,
+				D02CF99A5A451A29BC2AB946 /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		11E167A8E9CA4C103AF7953D /* App */ = {
+		26F2FB5DB4D7D849044509F9 /* App */ = {
 			isa = PBXGroup;
 			children = (
-				0EB90C250CB13AE9538D5AC9 /* AccountsView.swift */,
-				BD6B2DBDA5F4AF541B271762 /* AppModel.swift */,
-				7FB312649596B73D3CCEFC24 /* CatalogView.swift */,
-				C50E8FAAADD1E4AEA1E1228F /* Components.swift */,
-				493436ECCBD0E6ECAA9880A2 /* DebugHooks.swift */,
-				4B66BD58CCC8FA5FB98399BF /* HistoryView.swift */,
-				4113949218226606CBECDEFF /* LineDrawApp.swift */,
-				62364CCF4FEC0629B7E98167 /* LoginView.swift */,
-				B5C66540EB229A734B7D9D38 /* Platform.swift */,
-				89A21A835207C1B3F9C06924 /* SchedulesView.swift */,
-				B048609BC3D641DAB1222367 /* SettingsView.swift */,
-				96CE21C7A9C3BB0ACCAE88EB /* Info.plist */,
+				4B618EE26E03FCF767B894C6 /* AccountsView.swift */,
+				0796EFC135706C87F4D2B16D /* AppModel.swift */,
+				64F0ED72F8A7BD5B8AEC9E44 /* CatalogView.swift */,
+				2C3BF930FC04334397288336 /* Components.swift */,
+				5F71C963A77C95F2F09A3136 /* DebugHooks.swift */,
+				6F46BB6C97575A5A1E41E7D4 /* HistoryView.swift */,
+				F21D8475583ECD3F4EB70264 /* LineDrawApp.swift */,
+				6539ABEDB6521FD54A181409 /* LoginView.swift */,
+				5C01DFFB7DFC0FC24F637CE9 /* Platform.swift */,
+				811EF279CE8720E7450EA3ED /* SchedulesView.swift */,
+				FB830DCAC6C36C7021222E30 /* SettingsView.swift */,
+				2F4D12F490030E9C2FFEB642 /* Info.plist */,
 			);
 			name = App;
 			path = App;
 			sourceTree = "<group>";
 		};
-		3F8DE1EEDF40543C858B56CF /* UITests */ = {
+		544A12FA03E725F6914D2947 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				217489E91B5545CB88D1D340 /* LineDrawUITests.swift */,
+				9006C5E90EBF5E3F81200DA1 /* iOS */,
 			);
-			name = UITests;
-			path = UITests;
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
-		95012CB03203384775AF26AB /* iOS */ = {
+		5AAE0CF2047715FD8D8CC541 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				1066BCEE8CF391E29CBB1A89 /* Foundation.framework */,
-			);
-			name = iOS;
-			sourceTree = "<group>";
-		};
-		9F2F95F78A7534A481D68934 /* Resources */ = {
-			isa = PBXGroup;
-			children = (
-				0E3E6A66DB1B7F76A7AAC29C /* Assets.xcassets */,
-				73DB8CBB1D524B7EE184182B /* THIRD_PARTY_NOTICES.txt */,
-				0E0FF71EAAE4DB9128E78B80 /* LineDraw-LICENSE.txt */,
+				56B843355CD6CCA7711BE472 /* Assets.xcassets */,
+				B06CB7FE7A039029A7F8D1B0 /* THIRD_PARTY_NOTICES.txt */,
+				BC3899BDE29605D1F2AD4D90 /* LineDraw-LICENSE.txt */,
 			);
 			name = Resources;
 			path = Resources;
 			sourceTree = "<group>";
 		};
-		ABC53092777F179896A97668 /* Frameworks */ = {
+		6B63763678C09D3EB1543889 /* UITests */ = {
 			isa = PBXGroup;
 			children = (
-				95012CB03203384775AF26AB /* iOS */,
+				712A3F83B497A8890CB52D63 /* LineDrawUITests.swift */,
 			);
-			name = Frameworks;
+			name = UITests;
+			path = UITests;
 			sourceTree = "<group>";
 		};
-		E32882E20AE20765C5B9EEE2 = {
+		9006C5E90EBF5E3F81200DA1 /* iOS */ = {
 			isa = PBXGroup;
 			children = (
-				ED8DF85015204B93E8AF72E8 /* Products */,
-				ABC53092777F179896A97668 /* Frameworks */,
-				11E167A8E9CA4C103AF7953D /* App */,
-				9F2F95F78A7534A481D68934 /* Resources */,
-				3F8DE1EEDF40543C858B56CF /* UITests */,
+				86DB379536A0A45F3C6615BA /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		DA3E9411AB4E261D9734B68C = {
+			isa = PBXGroup;
+			children = (
+				DAD79E1DCF6CFF580A0F63B3 /* Products */,
+				544A12FA03E725F6914D2947 /* Frameworks */,
+				26F2FB5DB4D7D849044509F9 /* App */,
+				5AAE0CF2047715FD8D8CC541 /* Resources */,
+				6B63763678C09D3EB1543889 /* UITests */,
 			);
 			sourceTree = "<group>";
 		};
-		ED8DF85015204B93E8AF72E8 /* Products */ = {
+		DAD79E1DCF6CFF580A0F63B3 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				4B75460E4F22D50ECA701D30 /* LineDraw.app */,
-				0FC0A32DA85948757EB0E683 /* LineDrawUITests.xctest */,
+				9D797AAF58092574247DA2B4 /* LineDraw.app */,
+				D9143E6EA56AFE34E8132EF1 /* LineDrawUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -159,13 +159,31 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		0CCF7BCCA9DBB39357543AEE /* LineDraw */ = {
+		C88077C1A8F1222EE2B2DE3A /* LineDrawUITests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 512D4FDA586C22EEB2F8AE19 /* Build configuration list for PBXNativeTarget "LineDraw" */;
+			buildConfigurationList = 0F90FA6E8354A8530687F358 /* Build configuration list for PBXNativeTarget "LineDrawUITests" */;
 			buildPhases = (
-				471E010FBCD0ED8F9F569CE0 /* Sources */,
-				E7AA79108D0558E461F6693C /* Frameworks */,
-				E10E91E1D2AF5309A039E1CE /* Resources */,
+				6407280CF9FB6FFB2E658238 /* Sources */,
+				5E8C39DA013A3C3502D3C9CE /* Frameworks */,
+				3ED415764586E613A5432BFE /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				40965A0A85E241B7A9B9FA39 /* PBXTargetDependency */,
+			);
+			name = LineDrawUITests;
+			productName = LineDrawUITests;
+			productReference = D9143E6EA56AFE34E8132EF1 /* LineDrawUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		DBC75BFCE4BD07FFB8C2AC17 /* LineDraw */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B59A469AB99829600A7153D6 /* Build configuration list for PBXNativeTarget "LineDraw" */;
+			buildPhases = (
+				67110FF464B1AF68A043B148 /* Sources */,
+				015044FCA6F22041F68CBEA9 /* Frameworks */,
+				AFDBD82AD2388D0D189BB9E5 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -173,40 +191,22 @@
 			);
 			name = LineDraw;
 			packageProductDependencies = (
-				DC999AD8307D0226BD8E6F6A /* LineDrawCore */,
+				C10256F733D00505B4FA1473 /* LineDrawCore */,
 			);
 			productName = LineDraw;
-			productReference = 4B75460E4F22D50ECA701D30 /* LineDraw.app */;
+			productReference = 9D797AAF58092574247DA2B4 /* LineDraw.app */;
 			productType = "com.apple.product-type.application";
-		};
-		7C789AB6FBCF665E3D507A99 /* LineDrawUITests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 4675AF77DD38C03A2636A089 /* Build configuration list for PBXNativeTarget "LineDrawUITests" */;
-			buildPhases = (
-				A7E296E398D731D30A1C9061 /* Sources */,
-				530D8F6D2107C26D18EC5357 /* Frameworks */,
-				F955E8D9DA88ECD810D3816D /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				E0312F4D8ACACE461F23D27F /* PBXTargetDependency */,
-			);
-			name = LineDrawUITests;
-			productName = LineDrawUITests;
-			productReference = 0FC0A32DA85948757EB0E683 /* LineDrawUITests.xctest */;
-			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		C12F08CBD075495A5C75AA08 /* Project object */ = {
+		0F474A1F8EECE80DF9596240 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				LastSwiftUpdateCheck = 1600;
 				LastUpgradeCheck = 1600;
 			};
-			buildConfigurationList = EC211F730ABD3E380155B487 /* Build configuration list for PBXProject "LineDraw" */;
+			buildConfigurationList = 086DE25F88D2760FBB0A63A3 /* Build configuration list for PBXProject "LineDraw" */;
 			compatibilityVersion = "Xcode 3.2";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -214,82 +214,82 @@
 				en,
 				Base,
 			);
-			mainGroup = E32882E20AE20765C5B9EEE2;
+			mainGroup = DA3E9411AB4E261D9734B68C;
 			minimizedProjectReferenceProxies = 0;
 			packageReferences = (
-				E69BCF492B77CFDD63079AD3 /* XCLocalSwiftPackageReference "Core" */,
+				FEE233767923E26B03D3B8B1 /* XCLocalSwiftPackageReference "Core" */,
 			);
 			preferredProjectObjectVersion = 77;
-			productRefGroup = ED8DF85015204B93E8AF72E8 /* Products */;
+			productRefGroup = DAD79E1DCF6CFF580A0F63B3 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				0CCF7BCCA9DBB39357543AEE /* LineDraw */,
-				7C789AB6FBCF665E3D507A99 /* LineDrawUITests */,
+				DBC75BFCE4BD07FFB8C2AC17 /* LineDraw */,
+				C88077C1A8F1222EE2B2DE3A /* LineDrawUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		E10E91E1D2AF5309A039E1CE /* Resources */ = {
+		3ED415764586E613A5432BFE /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				4786AD574672721F5B941C01 /* Assets.xcassets in Resources */,
-				7BC48672ABA1931C0BE9AEE8 /* THIRD_PARTY_NOTICES.txt in Resources */,
-				2AAD7E6176C87611034E15BD /* LineDraw-LICENSE.txt in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		F955E8D9DA88ECD810D3816D /* Resources */ = {
+		AFDBD82AD2388D0D189BB9E5 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5946E311C8993FFA2341269F /* Assets.xcassets in Resources */,
+				78C3C04FA0596A9A8F652DAE /* THIRD_PARTY_NOTICES.txt in Resources */,
+				389649DDEE35E4096706A944 /* LineDraw-LICENSE.txt in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		471E010FBCD0ED8F9F569CE0 /* Sources */ = {
+		6407280CF9FB6FFB2E658238 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				ECB900B6C53487C8C0128A81 /* AccountsView.swift in Sources */,
-				EDFA5CFFB939DB3892534C59 /* AppModel.swift in Sources */,
-				6511B6A2661F919D8A83EBA2 /* CatalogView.swift in Sources */,
-				A69FA2258956EBCF1FCE5595 /* Components.swift in Sources */,
-				436E2FD9B850EAD46145A2F1 /* DebugHooks.swift in Sources */,
-				59F4E430E1D4C12BEA5008A1 /* HistoryView.swift in Sources */,
-				C4508F5DD49A55392A11F4C1 /* LineDrawApp.swift in Sources */,
-				6B3CD3EE85E4CC8B0CA4EF21 /* LoginView.swift in Sources */,
-				C4C6BE7D21452677FDF4C9B1 /* Platform.swift in Sources */,
-				127E094335179CFD4200E5DD /* SchedulesView.swift in Sources */,
-				69C52DBD5769F00BADEAE3EA /* SettingsView.swift in Sources */,
+				3666E9DE82E174B3DA238104 /* LineDrawUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		A7E296E398D731D30A1C9061 /* Sources */ = {
+		67110FF464B1AF68A043B148 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				C330E6B89582782B5D9FAE5D /* LineDrawUITests.swift in Sources */,
+				8166F579A38DBADD8D13AC67 /* AccountsView.swift in Sources */,
+				DB1EF73C10F8F811D803989D /* AppModel.swift in Sources */,
+				77842351916A75B34367254B /* CatalogView.swift in Sources */,
+				BB38FD20B808D7DC0E735225 /* Components.swift in Sources */,
+				7280480DF37B2BFB7D87C86B /* DebugHooks.swift in Sources */,
+				A095B0CC5175FEA78D3035F2 /* HistoryView.swift in Sources */,
+				65A7B58BBCE60AAFF0558B3B /* LineDrawApp.swift in Sources */,
+				98DB9EFD42549920430CFCA4 /* LoginView.swift in Sources */,
+				4181F619F8799DD47B29FB53 /* Platform.swift in Sources */,
+				59CD0AE7C7BD81C8747EDEBB /* SchedulesView.swift in Sources */,
+				96FECC693D6CE2C7EA7E43FD /* SettingsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		E0312F4D8ACACE461F23D27F /* PBXTargetDependency */ = {
+		40965A0A85E241B7A9B9FA39 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = LineDraw;
-			target = 0CCF7BCCA9DBB39357543AEE /* LineDraw */;
-			targetProxy = 06AEE85B874C001527E5923A /* PBXContainerItemProxy */;
+			target = DBC75BFCE4BD07FFB8C2AC17 /* LineDraw */;
+			targetProxy = B9D68969C18442B1D20220E1 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		1A8CE9BB09ACDB5C19C1777B /* Debug */ = {
+		701379C9A7844487BD6B2AC5 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -350,23 +350,7 @@
 			};
 			name = Debug;
 		};
-		27200494EFB85B5E73F67417 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				CODE_SIGN_STYLE = Automatic;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.beybladehunter.linedraw.ios.uitests;
-				SDKROOT = iphoneos;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = LineDraw;
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
-		};
-		6EF230AFB188C8627F2DE7A1 /* Debug */ = {
+		8A3614D596629D0D0C8A4FC5 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -382,28 +366,13 @@
 				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.beybladehunter.linedraw.ios;
 				SDKROOT = iphoneos;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
 			};
-			name = Debug;
+			name = Release;
 		};
-		A02F296477AF37700A104B23 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				CODE_SIGN_STYLE = Automatic;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.beybladehunter.linedraw.ios.uitests;
-				SDKROOT = iphoneos;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = LineDraw;
-			};
-			name = Debug;
-		};
-		C6E009057DCFD8346A79C1A8 /* Release */ = {
+		C3C26218BDE56F1EDC2B2DBF /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -457,7 +426,22 @@
 			};
 			name = Release;
 		};
-		C71B10A6CF3EA2A9BF8C7C20 /* Release */ = {
+		D4B56F1C9429C21B921320ED /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.beybladehunter.linedraw.ios.uitests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = LineDraw;
+			};
+			name = Debug;
+		};
+		D4C40621E3117FD1E13E0394 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -473,8 +457,24 @@
 				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.beybladehunter.linedraw.ios;
 				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F12C790EB97EFB00D83A13B3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.beybladehunter.linedraw.ios.uitests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = LineDraw;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
@@ -482,29 +482,29 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		4675AF77DD38C03A2636A089 /* Build configuration list for PBXNativeTarget "LineDrawUITests" */ = {
+		086DE25F88D2760FBB0A63A3 /* Build configuration list for PBXProject "LineDraw" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				27200494EFB85B5E73F67417 /* Release */,
-				A02F296477AF37700A104B23 /* Debug */,
+				701379C9A7844487BD6B2AC5 /* Debug */,
+				C3C26218BDE56F1EDC2B2DBF /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		512D4FDA586C22EEB2F8AE19 /* Build configuration list for PBXNativeTarget "LineDraw" */ = {
+		0F90FA6E8354A8530687F358 /* Build configuration list for PBXNativeTarget "LineDrawUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				C71B10A6CF3EA2A9BF8C7C20 /* Release */,
-				6EF230AFB188C8627F2DE7A1 /* Debug */,
+				F12C790EB97EFB00D83A13B3 /* Release */,
+				D4B56F1C9429C21B921320ED /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		EC211F730ABD3E380155B487 /* Build configuration list for PBXProject "LineDraw" */ = {
+		B59A469AB99829600A7153D6 /* Build configuration list for PBXNativeTarget "LineDraw" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				1A8CE9BB09ACDB5C19C1777B /* Debug */,
-				C6E009057DCFD8346A79C1A8 /* Release */,
+				8A3614D596629D0D0C8A4FC5 /* Release */,
+				D4C40621E3117FD1E13E0394 /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -512,19 +512,19 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		E69BCF492B77CFDD63079AD3 /* XCLocalSwiftPackageReference "Core" */ = {
+		FEE233767923E26B03D3B8B1 /* XCLocalSwiftPackageReference "Core" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Core;
 		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		DC999AD8307D0226BD8E6F6A /* LineDrawCore */ = {
+		C10256F733D00505B4FA1473 /* LineDrawCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = E69BCF492B77CFDD63079AD3 /* XCLocalSwiftPackageReference "Core" */;
+			package = FEE233767923E26B03D3B8B1 /* XCLocalSwiftPackageReference "Core" */;
 			productName = LineDrawCore;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
-	rootObject = C12F08CBD075495A5C75AA08 /* Project object */;
+	rootObject = 0F474A1F8EECE80DF9596240 /* Project object */;
 }

@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "0CCF7BCCA9DBB39357543AEE"
+               BlueprintIdentifier = "DBC75BFCE4BD07FFB8C2AC17"
                BuildableName = "LineDraw.app"
                BlueprintName = "LineDraw"
                ReferencedContainer = "container:LineDraw.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "0CCF7BCCA9DBB39357543AEE"
+            BlueprintIdentifier = "DBC75BFCE4BD07FFB8C2AC17"
             BuildableName = "LineDraw.app"
             BlueprintName = "LineDraw"
             ReferencedContainer = "container:LineDraw.xcodeproj">
@@ -41,7 +41,7 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "7C789AB6FBCF665E3D507A99"
+               BlueprintIdentifier = "C88077C1A8F1222EE2B2DE3A"
                BuildableName = "LineDrawUITests.xctest"
                BlueprintName = "LineDrawUITests"
                ReferencedContainer = "container:LineDraw.xcodeproj">
@@ -63,7 +63,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "0CCF7BCCA9DBB39357543AEE"
+            BlueprintIdentifier = "DBC75BFCE4BD07FFB8C2AC17"
             BuildableName = "LineDraw.app"
             BlueprintName = "LineDraw"
             ReferencedContainer = "container:LineDraw.xcodeproj">
@@ -80,7 +80,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "0CCF7BCCA9DBB39357543AEE"
+            BlueprintIdentifier = "DBC75BFCE4BD07FFB8C2AC17"
             BuildableName = "LineDraw.app"
             BlueprintName = "LineDraw"
             ReferencedContainer = "container:LineDraw.xcodeproj">

@@ -16,7 +16,7 @@ enum DebugHooks {
         if let t = value("--tab").flatMap(Int.init) { model.tab = t }
         if let n = value("--seed-accounts").flatMap(Int.init), model.endpoints != .production, model.accountList.isEmpty {
             let now = Date()
-            let names = ["小明", "小華", "Alice", "陀螺玩家", "Bey 太郎"]
+            let names = ["小華", "Alice", "陀螺玩家", "Bey 太郎", "阿志"]
             for i in 0..<min(n, names.count) {
                 let life: TimeInterval = [3300, 540, 3600, 1800, 7200][i % 5]
                 let jwt = SeedToken.make(sub: "seed-\(i)", name: names[i], exp: now.addingTimeInterval(life), iat: now.addingTimeInterval(life - 3600))
