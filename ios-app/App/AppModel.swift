@@ -112,7 +112,8 @@ final class AppModel: ObservableObject {
 
     // MARK: 通知
     private func receive(_ n: Notice) {
-        banners.insert(n, at: 0); if banners.count > 6 { banners.removeLast() }
+        // 抽選結果只發系統通知（結果在「紀錄」分頁），不佔畫面橫幅；授權／失敗類才顯示橫幅
+        if n.kind != .result { banners.insert(n, at: 0); if banners.count > 6 { banners.removeLast() } }
         if data.ldSettings.notificationsEnabled {
             let title: String
             switch n.kind {

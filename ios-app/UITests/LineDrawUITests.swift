@@ -11,8 +11,9 @@ final class LineDrawUITests: XCTestCase {
     override func setUp() { continueAfterFailure = false }
     override func tearDown() {
         let short = String(name.split(separator: " ").last?.dropLast() ?? "test")
-        try? FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true)
-        try? evidence.joined(separator: "\n").appending("\n").write(toFile: dir + "/evidence-\(short).txt", atomically: true, encoding: .utf8)
+        let evDir = (dir as NSString).deletingLastPathComponent + "/evidence"
+        try? FileManager.default.createDirectory(atPath: evDir, withIntermediateDirectories: true)
+        try? evidence.joined(separator: "\n").appending("\n").write(toFile: evDir + "/uitest-\(short).txt", atomically: true, encoding: .utf8)
     }
 
     func launch(reset: Bool = true, extra: [String] = []) -> XCUIApplication {
@@ -108,6 +109,7 @@ final class LineDrawUITests: XCTestCase {
         app.buttons["addAccount"].tap()
         let link = app.webViews.links.element(boundBy: 0)
         wait(link, 30)
+        Thread.sleep(forTimeInterval: 2)      // 等頁面實際畫出來再截圖
         shot("11-login-webview")
         link.tap()
         XCTAssertTrue(waitFor(30) { app.staticTexts.matching(identifier: "accountName").count == 4 }, "登入後應有 4 個帳號")
@@ -134,6 +136,7 @@ final class LineDrawUITests: XCTestCase {
         app.buttons["confirmArm"].tap()
         // 排程頁：重試中
         XCTAssertTrue(waitFor(30) { app.staticTexts.matching(NSPredicate(format: "label CONTAINS '下次重試'")).count > 0 }, "沒有看到重試倒數")
+        Thread.sleep(forTimeInterval: 1.5)
         shot("15-schedule-retrying")
         note("重試畫面：\(app.staticTexts.matching(NSPredicate(format: "label CONTAINS '下次重試'")).firstMatch.label)")
 
@@ -147,6 +150,7 @@ final class LineDrawUITests: XCTestCase {
         app.buttons["confirmArm"].tap()
         wait(app.staticTexts["loginAdvice"], 15)
         note("B3 提示：\(app.staticTexts["loginAdvice"].label)")
+        Thread.sleep(forTimeInterval: 1)
         shot("17-schedule-waiting-login")
 
         // 等第一筆全部完成
@@ -155,10 +159,12 @@ final class LineDrawUITests: XCTestCase {
         shot("18-schedule-done")
 
         tab(app, "紀錄")
-        wait(app.buttons["Log"])
+        let logSegment = app.segmentedControls["historyPicker"].buttons["Log"]
+        wait(logSegment)
         shot("19-history-results")
-        app.buttons["Log"].tap()
-        wait(app.otherElements["logList"], 10)
+        logSegment.tap()
+        wait(app.descendants(matching: .any)["logList"], 10)
+        Thread.sleep(forTimeInterval: 1)
         shot("20-history-log")
 
         // 伺服器端證據

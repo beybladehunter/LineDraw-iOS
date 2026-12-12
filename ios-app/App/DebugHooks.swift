@@ -1,5 +1,6 @@
 #if DEBUG
 import Foundation
+import Security
 import LineDrawCore
 
 /// 除錯／驗證用的啟動參數（只存在於 Debug 組態；Release 沒有）。
@@ -35,7 +36,8 @@ enum DebugHooks {
             try store.write("secret-value-1", for: key); lines.append("write: ok")
             lines.append("read: \(store.read(key) == "secret-value-1" ? "ok" : "MISMATCH")")
             try store.write("secret-value-2", for: key); lines.append("update: \(store.read(key) == "secret-value-2" ? "ok" : "MISMATCH")")
-            lines.append("accessible: \(store.accessibility(of: key) ?? "nil") (expect ak = AfterFirstUnlockThisDeviceOnly)")
+            let acc = store.accessibility(of: key) ?? "nil"
+            lines.append("accessible: \(acc) \(acc == (kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly as String) ? "= AfterFirstUnlockThisDeviceOnly（僅此裝置）" : "不符預期")")
             store.delete(key); lines.append("delete: \(store.read(key) == nil ? "ok" : "STILL PRESENT")")
         } catch { lines.append("ERROR \(error)") }
         let doc = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("keychain-selftest.txt")

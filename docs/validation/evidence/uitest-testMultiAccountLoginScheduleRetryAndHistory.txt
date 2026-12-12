@@ -1,0 +1,70 @@
+WebView 登入成功，帳號數：4
+重試畫面：第 1/30 次 · 下次重試 1 秒
+B3 提示：此帳號授權會在抽選開始前過期，請在 08:25 之後重新登入
+fake 伺服器狀態：
+{
+ "authorize": 1,
+ "token": 1,
+ "coupon_get": 4,
+ "draw_posts": 20,
+ "draw_503": 16,
+ "draw_results": [
+  {
+   "sub": "seed-2",
+   "key": "01M8Y395",
+   "status": "WON",
+   "attempts": 5
+  },
+  {
+   "sub": "seed-1",
+   "key": "01M8Y395",
+   "status": "WON",
+   "attempts": 5
+  },
+  {
+   "sub": "seed-0",
+   "key": "01M8Y395",
+   "status": "WON",
+   "attempts": 5
+  },
+  {
+   "sub": "fake-1",
+   "key": "01M8Y395",
+   "status": "WON",
+   "attempts": 5
+  }
+ ],
+ "errors": [],
+ "log": [
+  "09:14:31 GET /oauth2/v2.1/authorize missing=[] bad=[]",
+  "09:14:35 GET /oauth2/v2.1/consent consent who=1",
+  "09:14:35 POST /oauth2/v2.1/token token ok who=1 PKCE ok",
+  "09:14:49 GET /api/v2/coupon/01M8Y3957QHWZRYSZVX8N22TY4 sub=seed-0 status=None",
+  "09:14:49 GET /api/v2/coupon/01M8Y3957QHWZRYSZVX8N22TY4 sub=fake-1 status=None",
+  "09:14:49 POST /api/v2/coupon/01M8Y3957QHWZRYSZVX8N22TY4/draw 503 attempt=1",
+  "09:14:49 POST /api/v2/coupon/01M8Y3957QHWZRYSZVX8N22TY4/draw 503 attempt=1",
+  "09:14:49 GET /api/v2/coupon/01M8Y3957QHWZRYSZVX8N22TY4 sub=seed-2 status=None",
+  "09:14:49 GET /api/v2/coupon/01M8Y3957QHWZRYSZVX8N22TY4 sub=seed-1 status=None",
+  "09:14:49 POST /api/v2/coupon/01M8Y3957QHWZRYSZVX8N22TY4/draw 503 attempt=1",
+  "09:14:49 POST /api/v2/coupon/01M8Y3957QHWZRYSZVX8N22TY4/draw 503 attempt=1",
+  "09:14:52 POST /api/v2/coupon/01M8Y3957QHWZRYSZVX8N22TY4/draw 503 attempt=2",
+  "09:14:52 POST /api/v2/coupon/01M8Y3957QHWZRYSZVX8N22TY4/draw 503 attempt=2",
+  "09:14:52 POST /api/v2/coupon/01M8Y3957QHWZRYSZVX8N22TY4/draw 503 attempt=2",
+  "09:14:52 POST /api/v2/coupon/01M8Y3957QHWZRYSZVX8N22TY4/draw 503 attempt=2",
+  "09:14:55 POST /api/v2/coupon/01M8Y3957QHWZRYSZVX8N22TY4/draw 503 attempt=3",
+  "09:14:55 POST /api/v2/coupon/01M8Y3957QHWZRYSZVX8N22TY4/draw 503 attempt=3",
+  "09:14:55 POST /api/v2/coupon/01M8Y3957QHWZRYSZVX8N22TY4/draw 503 attempt=3",
+  "09:14:55 POST /api/v2/coupon/01M8Y3957QHWZRYSZVX8N22TY4/draw 503 attempt=3",
+  "09:14:59 POST /api/v2/coupon/01M8Y3957QHWZRYSZVX8N22TY4/draw 503 attempt=4",
+  "09:14:59 POST /api/v2/coupon/01M8Y3957QHWZRYSZVX8N22TY4/draw 503 attempt=4",
+  "09:14:59 POST /api/v2/coupon/01M8Y3957QHWZRYSZVX8N22TY4/draw 503 attempt=4",
+  "09:14:59 POST /api/v2/coupon/01M8Y3957QHWZRYSZVX8N22TY4/draw 503 attempt=4",
+  "09:15:02 POST /api/v2/coupon/01M8Y3957QHWZRYSZVX8N22TY4/draw WON attempt=5",
+  "09:15:02 POST /api/v2/coupon/01M8Y3957QHWZRYSZVX8N22TY4/draw WON attempt=5",
+  "09:15:02 POST /api/v2/coupon/01M8Y3957QHWZRYSZVX8N22TY4/draw WON attempt=5",
+  "09:15:02 POST /api/v2/coupon/01M8Y3957QHWZRYSZVX8N22TY4/draw WON attempt=5"
+ ],
+ "tokens_issued": [
+  "fake-1"
+ ]
+}

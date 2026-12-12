@@ -72,8 +72,9 @@ struct JobRow: View {
         }.padding(.vertical, 4)
     }
     func countdown(to date: Date) -> String {
-        let s = max(0, date.timeIntervalSince(model.correctedNow))
-        let h = Int(s) / 3600, m = Int(s) % 3600 / 60, sec = Int(s) % 60
-        return h > 0 ? String(format: "%d:%02d:%02d", h, m, sec) : String(format: "%02d:%02d", m, sec)
+        let s = Int(max(0, date.timeIntervalSince(model.correctedNow)))
+        let h = s / 3600, m = s % 3600 / 60, sec = s % 60
+        if h > 0 { return "\(h) 時 \(m) 分 \(sec) 秒" }
+        return m > 0 ? "\(m) 分 \(sec) 秒" : "\(sec) 秒"
     }
 }

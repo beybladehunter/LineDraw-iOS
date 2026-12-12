@@ -1,0 +1,5 @@
+write: ok
+read: ok
+update: ok
+accessible: cku (expect ak = AfterFirstUnlockThisDeviceOnly)
+delete: ok
